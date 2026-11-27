@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Calcula el consumo mensual de energía de tus aparatos y descubre si es bajo, medio o alto."
+    />
+    <meta property="og:title" content="Calculadora de Consumo Energético" />
+    <meta
+      property="og:description"
+      content="Calcula el consumo mensual de energía de tus aparatos."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta name="theme-color" content="#f3f0e5" />
+    <title>Calculadora de Consumo Energético</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <main class="energy-page">
+      <div class="energy-wrap">
+        <header class="topline">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M13.2 2.8 5.8 13h5.1l-.5 8.2L18.2 11h-5.1l.1-8.2Z"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                />
+              </svg>
+            </span>
+            <span>Energia en claro</span>
+          </div>
+          <span class="classroom-tag">Explora · calcula · aprende</span>
+        </header>
+
+        <section class="hero" aria-labelledby="page-title">
+          <div class="eyebrow">Tu rutina, en perspectiva</div>
+          <h1 id="page-title">
+            ¿Cuánta energía<br /><span>usa tu aparato?</span>
+          </h1>
+          <p>
+            Con tres datos puedes estimar su consumo mensual. Prueba con un
+            electrodoméstico de casa y descubre qué significa.
+          </p>
+        </section>
+
+        <div class="workspace">
+          <form
+            class="panel form-panel"
+            id="energy-form"
+            aria-label="Calculadora de consumo energético"
+            novalidate
+          >
+            <div class="panel-heading">
+              <div>
+                <h2>Cuéntanos su rutina</h2>
+                <p>Usa los datos de la etiqueta o una estimación.</p>
+              </div>
+              <span class="step-pill">3 datos</span>
+            </div>
+
+            <div class="field">
+              <label for="power">
+                Potencia del aparato
+                <span>por ejemplo, una lámpara: 12 W</span>
+              </label>
+              <div class="input-shell" id="power-shell">
+                <input
+                  id="power"
+                  name="power"
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="Ej. 800"
+                  aria-describedby="power-error power-hint"
+                  aria-invalid="false"
+                  autocomplete="off"
+                />
+                <span class="unit">vatios (W)</span>
+              </div>
+              <p class="field-error" id="power-error" role="alert" hidden></p>
+              <span class="sr-only" id="power-hint">
+                Ingresa un valor mayor que cero y hasta 100 000 vatios.
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="hours">
+                Horas de uso al día
+                <span>en promedio</span>
+              </label>
+              <div class="input-shell" id="hours-shell">
+                <input
+                  id="hours"
+                  name="hours"
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="Ej. 3"
+                  aria-describedby="hours-error hours-hint"
+                  aria-invalid="false"
+                  autocomplete="off"
+                />
+                <span class="unit">horas / día</span>
+              </div>
+              <p class="field-error" id="hours-error" role="alert" hidden></p>
+              <span class="sr-only" id="hours-hint">
+                Ingresa un valor mayor que cero y hasta 24 horas.
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="days">
+                Días de uso al mes
+                <span>de 1 a 31 días</span>
+              </label>
+              <div class="input-shell" id="days-shell">
+                <input
+                  id="days"
+                  name="days"
+                  type="text"
+                  inputmode="numeric"
+                  placeholder="Ej. 22"
+                  aria-describedby="days-error days-hint"
+                  aria-invalid="false"
+                  autocomplete="off"
+                />
+                <span class="unit">días / mes</span>
+              </div>
+              <p class="field-error" id="days-error" role="alert" hidden></p>
+              <span class="sr-only" id="days-hint">
+                Ingresa un número entero entre 1 y 31 días.
+              </span>
+            </div>
+
+            <div class="form-actions">
+              <button class="calculate-button" type="submit">
+                Calcular consumo
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 12h14m-6-6 6 6-6 6"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  />
+                </svg>
+              </button>
+              <button class="clear-button" id="clear-button" type="button">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 11a8 8 0 1 1 2.3 5.7M4 5v6h6"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                  />
+                </svg>
+                Limpiar
+              </button>
+            </div>
+          </form>
+
+          <section
+            class="panel result-panel"
+            aria-label="Resultado mensual"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <div class="result-title">
+              <span>Tu estimación mensual</span>
+              <span class="result-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M3 12h3l2-7 4 14 2-7h7"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                  />
+                </svg>
+              </span>
+            </div>
+
+            <div class="result-content">
+              <div class="result-empty" id="result-empty">
+                <div class="orbit" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Zm7 11 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Z"
+                      stroke="currentColor"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                </div>
+                <h3>El resultado<br />aparecerá aquí</h3>
+                <p>
+                  Completa los tres datos y calcula para ver la energía que
+                  consume al mes.
+                </p>
+              </div>
+
+              <div class="result-summary" id="result-summary" hidden>
+                <p class="result-value">
+                  <span id="monthly-value">0</span>
+                  <span class="result-unit">kWh / mes</span>
+                </p>
+                <p class="result-caption">Energía estimada para este aparato</p>
+                <div class="result-divider"></div>
+                <div class="class-row">
+                  <small>Nivel de consumo</small>
+                  <span class="level" id="level-badge"></span>
+                </div>
+                <p class="result-note" id="result-note"></p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="guide" aria-label="Cómo se calcula">
+          <div class="formula-card">
+            <span class="formula-symbol" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M13.2 2.8 5.8 13h5.1l-.5 8.2L18.2 11h-5.1l.1-8.2Z"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                />
+              </svg>
+            </span>
+            <div>
+              <strong>La cuenta es sencilla</strong>
+              <p>(vatios ÷ 1 000) × horas al día × días al mes = kWh/mes</p>
+            </div>
+          </div>
+          <div class="thresholds" aria-label="Rangos de consumo">
+            <span><i class="dot low"></i>Bajo: menos de 100</span>
+            <span><i class="dot mid"></i>Medio: menos de 300</span>
+            <span><i class="dot high"></i>Alto: 300 o más</span>
+          </div>
+        </section>
+
+        <footer class="footer">
+          Una estimación para aprender: el consumo real puede variar.
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
